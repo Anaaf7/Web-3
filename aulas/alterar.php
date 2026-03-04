@@ -1,5 +1,5 @@
 <?php
-include("../config.inc.php");
+include("config.inc.php");
 
 $id = isset($_GET["id"]) ? ($_GET["id"]) : 0;
 
@@ -43,7 +43,7 @@ if ($id > 0) {
 
              <div class="flex gap-5">
                 <label for="id" class="font-bold text-lg">id:</label>
-                <input type="text" id="id" name="id" value="<?= isset($aluno) ? $aluno['id'] : 0 ?>" class="border rounded-xl px-2 w-full" placeholder="">
+                <input type="number" id="id" name="id" value="<?= isset($aluno) ? $aluno['id'] : 0 ?>" class="border rounded-xl px-2 w-full" placeholder="">
             </div>
 
             <div class="flex gap-5">

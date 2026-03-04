@@ -1,19 +1,13 @@
 <?php
 include("config.inc.php");
 
-$id = isset($_POST['id']) ? $_POST['id'] : 0;
-$nome = isset($_POST['nome']) ? $_POST['nome'] : '';
-$email = isset($_POST['email']) ? $_POST['email'] : '';
-$matricula = isset($_POST['matricula']) ? $_POST['matricula'] : '';
-$senha = isset($_POST['senha']) ? $_POST['senha'] : '';
+$id = $_GET['id'] ?? 0;
+$nome = $_GET['nome'] ?? '';
+$email = $_GET['email'] ?? '';
+$matricula = $_GET['matricula'] ?? '';
+$senha = $_GET['senha'] ?? '';
 
 $conexao = new PDO(dsn, usuario, senha);
-
-$id = $_POST['id'] ?? 0;
-$nome = $_POST['nome'] ?? '';
-$email = $_POST['email'] ?? '';
-$matricula = $_POST['matricula'] ?? '';
-$senha = $_POST['senha'] ?? '';
 
 $sql = "DELETE FROM aluno
     WHERE id = :id";
