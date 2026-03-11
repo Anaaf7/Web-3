@@ -5,11 +5,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Listar</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
 </head>
-
+<?php
+$tipo = isset($_GET["tipo"]) ? $_GET["tipo"] :"";
+$filtro = isset($_GET["filtro"]) ? $_GET["filtro"] :"";
+?>
 <body>
+<form action="" method="get">
+    <label for="tipo">Tipo:</label>
+
+    <select name="tipo" id="tipo">
+        <option value="">Selecionar</option>
+         <option value="1">Id</option>
+          <option value="2">Nome</option>
+    </select><br><br>
+
+      <label for="filtro">Filtrar:</label>
+    <input type="text" name="filtro" id="filtro"><br><br>
+
+    <input type="submit" value="filtrar">
+</form>
+
+<hr><br><br>
+
     <?php
     include("config.inc.php");
 
@@ -17,10 +36,27 @@
 
     //Consultar banco de dados
     $sql = 'SELECT * FROM aluno';
-    $comando = $conexao->prepare($sql);
-    $comando->execute();
+    switch ($tipo){
+        case 1:
+            $sql .= ' WHERE id = :filtro';
+            break;
+        case 2:
+            $sql .= ' WHERE nome like :filtro';
+            $filtro = '%'.$filtro.'%';
+            break;
+    };
 
+    $comando = $conexao->prepare($sql);
+
+    if($tipo > 0){
+     $comando->bindValue(":filtro", $filtro);
+      }else{
+        echo'Algo deu errado';
+    }
+
+    $comando->execute();
     $registros = $comando->fetchAll();
+   
     ?>
 
     <table>
