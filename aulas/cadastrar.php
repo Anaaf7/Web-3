@@ -15,7 +15,7 @@ $comando = $conexao->prepare($sql);
 $comando->bindValue(':nome', $nome);
 $comando->bindValue(':email', $email);
 $comando->bindValue(':matricula', $matricula);
-$comando->bindValue(':senha', $senha);
+$comando->bindValue(':senha', md5($senha));
 
 if ($comando->execute()) {
     echo "Dado inserido";

@@ -12,6 +12,13 @@ $tipo = isset($_GET["tipo"]) ? $_GET["tipo"] :"";
 $filtro = isset($_GET["filtro"]) ? $_GET["filtro"] :"";
 ?>
 <body>
+
+<header>
+    <a href="form.php">Cadastrar</a>
+</header>
+
+<br><br>
+
 <form action="" method="get">
     <label for="tipo">Tipo:</label>
 
